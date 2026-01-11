@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Книги от {{ current_date|date:"d.m.Y" }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="header">
+        <h1>
+            <a href="{% url 'books' %}">Каталог</a>
+        </h1>
+    </div>
+
+    <div class="row">
+        {% for book in books %}
+        <div class="col-md-4">                    
+            <h2>{{ book.name }}</h2>
+                    <p>{{ book.author }}</p>
+                    <p>Дата публикации: {{ book.pub_date|date:"Y-m-d" }} </p>                 
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-md-12">
+            <div class="alert alert-info">
+                На эту дату книг не найдено
+            </div>
+        </div>
+        {% endfor %}
+    </div> 
+
+    <div class="row my-3">
+        <div class="col text-center">
+            {% if prev_date %}
+            <a href="{% url 'books_by_date' prev_date|date:'Y-m-d' %}">
+                < {{ prev_date|date:"d.m.Y" }}
+            </a>
+            {% endif %}
+        </div>
+       
+        <div class="col text-center">
+            {% if next_date %}
+            <a href="{% url 'books_by_date' next_date|date:'Y-m-d' %}">
+                {{ next_date|date:"d.m.Y" }} >
+            </a>
+            {% endif %}
+        </div>
+    </div>  
+    
+</div>
+{% endblock %}
+           
